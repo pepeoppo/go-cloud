@@ -1,203 +1,140 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GO CLOUD PC</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08152e">
+<title>GO CLOUD</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- overflow:hidden;
- font-family:Arial,sans-serif;
- background:#0878c9;
- color:white;
-}
-.desktop{
- width:100vw;
- height:100dvh;
- min-height:300px;
- position:relative;
- overflow:hidden;
- background:linear-gradient(135deg,#0757a8,#087fcb,#172c83);
-}
-.wallpaper{
- position:absolute;
- inset:0;
- background:
- radial-gradient(ellipse at 70% 45%,#68c8ff 0%,transparent 32%),
- radial-gradient(ellipse at 30% 80%,#0754ae 0%,transparent 50%),
- linear-gradient(135deg,#092e79,#0787d5);
-}
-.icons{
- position:absolute;
- top:15px;
- left:15px;
- display:grid;
- gap:22px;
-}
-.desktop-icon{
- width:75px;
- text-align:center;
- font-size:12px;
- cursor:pointer;
- text-shadow:0 1px 4px #000;
-}
-.desktop-icon div{
- font-size:30px;
- margin-bottom:5px;
-}
-.taskbar{
- position:absolute;
- bottom:0;
- width:100%;
- height:55px;
- background:rgba(15,25,45,.85);
- backdrop-filter:blur(20px);
- display:flex;
- justify-content:center;
- align-items:center;
- gap:17px;
-}
-.taskbar button{
- background:transparent;
- border:0;
- color:white;
- font-size:23px;
- cursor:pointer;
-}
-.start{
- position:absolute;
- bottom:65px;
- left:50%;
- transform:translateX(-50%);
- width:min(340px,90vw);
- height:370px;
- background:rgba(27,39,61,.96);
- border:1px solid #65748c;
- border-radius:12px;
- padding:18px;
- display:none;
-}
-.start h3{margin-top:0}
-.search{
- background:#43516a;
- border-radius:6px;
- padding:10px;
- font-size:13px;
- color:#ddd;
-}
-.apps{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:15px;
- margin-top:25px;
-}
-.app{
- text-align:center;
- font-size:12px;
-}
-.app div{font-size:27px;margin-bottom:6px}
-.clock{
- position:absolute;
- right:12px;
- bottom:18px;
- font-size:12px;
-}
-.window{
- position:absolute;
- left:50%;
- top:50%;
- transform:translate(-50%,-50%);
- width:min(450px,90vw);
- background:#f0f3f8;
- color:#17243b;
- border-radius:10px;
- display:none;
- overflow:hidden;
-}
-.window header{
- background:#dce4f0;
- padding:12px;
- font-weight:bold;
-}
-.window main{padding:20px}
-.close{
- float:right;
- border:0;
- background:transparent;
- font-size:18px;
+body{margin:0;font-family:Arial,sans-serif;background:#08152e;color:white}
+button{cursor:pointer;font-weight:bold}
+#home{min-height:100dvh;padding:25px;background:linear-gradient(140deg,#07152f,#123e7c)}
+.logo{font-size:28px;font-weight:900;color:#65a5ff}
+.logo span{color:white}
+.hero{margin-top:45px;padding:25px;border-radius:22px;background:linear-gradient(135deg,#1853a2,#512ba3)}
+.hero h1{font-size:32px}
+.hero p{color:#dce8ff;line-height:1.5}
+.card{background:#142541;border:1px solid #30496e;border-radius:17px;padding:20px;margin-top:17px}
+.card p{color:#b7c7df;font-size:14px}
+.primary{background:#65a5ff;color:#07152f;padding:14px 20px;border:0;border-radius:12px}
+.secondary{background:#263b5e;color:white;padding:12px;border:0;border-radius:10px}
+#pc{display:none;position:fixed;inset:0;background:#0876bf;overflow:hidden}
+.wallpaper{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 45%,#70d1ff,transparent 35%),radial-gradient(ellipse at 30% 80%,#0754ae,transparent 55%),linear-gradient(135deg,#092e79,#0787d5)}
+.icons{position:absolute;top:15px;left:12px;display:grid;gap:17px}
+.desktopIcon{width:75px;text-align:center;font-size:12px;text-shadow:0 1px 4px black;cursor:pointer}
+.desktopIcon div{font-size:29px;margin-bottom:5px}
+.taskbar{position:absolute;bottom:0;width:100%;height:55px;background:#17243bdc;backdrop-filter:blur(18px);display:flex;justify-content:center;align-items:center;gap:17px}
+.taskbar button{background:transparent;border:0;color:white;font-size:23px}
+.clock{position:absolute;right:12px;bottom:19px;font-size:12px}
+#start{display:none;position:absolute;bottom:65px;left:50%;transform:translateX(-50%);width:min(340px,92vw);height:350px;background:#1b2943f5;border:1px solid #71819a;border-radius:13px;padding:18px}
+.search{background:#43516a;border-radius:7px;padding:11px;font-size:13px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:25px}
+.app{text-align:center;font-size:12px;cursor:pointer}
+.app div{font-size:26px;margin-bottom:6px}
+#window{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(450px,92vw);min-height:180px;background:#f0f3f8;color:#17243b;border-radius:12px;overflow:hidden}
+.winhead{padding:13px;background:#dce4f0;font-weight:bold}
+.winhead button{float:right;border:0;background:transparent}
+.winbody{padding:20px;line-height:1.5}
+#back{position:absolute;top:10px;right:10px;z-index:3;background:#142541;color:white;border:1px solid #7190bd;padding:9px 12px;border-radius:9px}
+@media(orientation:portrait){
+#pc:before{content:"Gira tu teléfono horizontalmente para usar GO CLOUD PC";position:absolute;z-index:10;inset:0;background:#08152e;color:white;display:grid;place-items:center;text-align:center;padding:35px;font-size:21px}
 }
 </style>
 </head>
 <body>
-<div class="desktop">
+
+<!-- INICIO -->
+<div id="home">
+<div class="logo">GO <span>CLOUD</span></div>
+<div class="hero">
+<h1>Tu mundo, en la nube.</h1>
+<p>Tu centro de juegos y computadora virtual desde Android.</p>
+<button class="primary" onclick="enterPC()">☁️ ABRIR MI PC</button>
+</div>
+<div class="card">
+<h3>🖥️ PC VIRTUAL</h3>
+<p>Explora nuestro escritorio inspirado en Windows 11.</p>
+<button class="secondary" onclick="enterPC()">Entrar a PC</button>
+</div>
+<div class="card">
+<h3>🎮 CLOUD GAMING</h3>
+<p>Catálogo de juegos en desarrollo.</p>
+<button class="secondary" onclick="alert('Cloud Gaming estará disponible en futuras versiones.')">Próximamente</button>
+</div>
+<div class="card">
+<h3>👤 Mi cuenta</h3>
+<p>GO CLOUD · Versión 0.5 Beta</p>
+</div>
+</div>
+
+<!-- PC VIRTUAL -->
+<div id="pc">
 <div class="wallpaper"></div>
+<button id="back" onclick="exitPC()">← GO CLOUD</button>
 
 <div class="icons">
- <div class="desktop-icon" onclick="openWindow('Este equipo')">
-  <div>🖥️</div>Este equipo
- </div>
- <div class="desktop-icon" onclick="openWindow('Papelera de reciclaje')">
-  <div>🗑️</div>Papelera
- </div>
- <div class="desktop-icon" onclick="openWindow('Navegador')">
-  <div>🌐</div>Navegador
- </div>
- <div class="desktop-icon" onclick="openWindow('GO CLOUD')">
-  <div>☁️</div>GO CLOUD
- </div>
+<div class="desktopIcon" onclick="openWindow('Este equipo','Tu computadora virtual de demostración.')"><div>🖥️</div>Este equipo</div>
+<div class="desktopIcon" onclick="openWindow('Papelera','La papelera está vacía.')"><div>🗑️</div>Papelera</div>
+<div class="desktopIcon" onclick="openWindow('Navegador','Navegador de demostración.')"><div>🌐</div>Navegador</div>
+<div class="desktopIcon" onclick="openWindow('GO CLOUD','Bienvenido a tu escritorio virtual.')"><div>☁️</div>GO CLOUD</div>
 </div>
 
-<div class="start" id="start">
- <h3>Inicio</h3>
- <div class="search">🔎 Buscar aplicaciones</div>
- <h4>Aplicaciones</h4>
- <div class="apps">
-  <div class="app"><div>📁</div>Archivos</div>
-  <div class="app"><div>🌐</div>Internet</div>
-  <div class="app"><div>⚙️</div>Configuración</div>
-  <div class="app"><div>📝</div>Bloc de notas</div>
-  <div class="app"><div>🧮</div>Calculadora</div>
-  <div class="app"><div>🎮</div>Juegos</div>
- </div>
+<div id="start">
+<h3>⊞ Inicio</h3>
+<div class="search">🔎 Buscar aplicaciones</div>
+<h4>Aplicaciones</h4>
+<div class="apps">
+<div class="app" onclick="openWindow('Archivos','Explorador de archivos de demostración.')"><div>📁</div>Archivos</div>
+<div class="app" onclick="openWindow('Internet','Navegador de demostración.')"><div>🌐</div>Internet</div>
+<div class="app" onclick="openWindow('Configuración','Configuración de GO CLOUD PC.')"><div>⚙️</div>Configuración</div>
+<div class="app" onclick="openWindow('Bloc de notas','Bienvenido a GO CLOUD.')"><div>📝</div>Bloc de notas</div>
+<div class="app" onclick="openWindow('Calculadora','Calculadora próximamente.')"><div>🧮</div>Calculadora</div>
+<div class="app" onclick="openWindow('Juegos','Catálogo en desarrollo.')"><div>🎮</div>Juegos</div>
+</div>
 </div>
 
-<div class="window" id="window">
- <header>
-  <span id="windowTitle">Ventana</span>
-  <button class="close" onclick="closeWindow()">✕</button>
- </header>
- <main id="windowContent">Bienvenido a GO CLOUD PC.</main>
+<div id="window">
+<div class="winhead"><span id="winTitle">Ventana</span><button onclick="closeWindow()">✕</button></div>
+<div class="winbody" id="winBody"></div>
 </div>
 
 <div class="taskbar">
- <button onclick="toggleStart()">⊞</button>
- <button onclick="openWindow('Explorador de archivos')">📁</button>
- <button onclick="openWindow('Navegador')">🌐</button>
- <button onclick="openWindow('Configuración')">⚙️</button>
+<button onclick="toggleStart()">⊞</button>
+<button onclick="openWindow('Explorador de archivos','Explorador de demostración.')">📁</button>
+<button onclick="openWindow('Navegador','Navegador de demostración.')">🌐</button>
+<button onclick="openWindow('Configuración','Configuración de GO CLOUD PC.')">⚙️</button>
 </div>
 <div class="clock" id="clock"></div>
 </div>
 
 <script>
-function toggleStart(){
- let s=document.getElementById('start');
- s.style.display=s.style.display==='block'?'none':'block';
+function enterPC(){
+document.getElementById('home').style.display='none';
+document.getElementById('pc').style.display='block';
 }
-function openWindow(name){
- document.getElementById('start').style.display='none';
- document.getElementById('windowTitle').textContent=name;
- document.getElementById('windowContent').textContent=
- 'Bienvenido a '+name+' en GO CLOUD PC.';
- document.getElementById('window').style.display='block';
+function exitPC(){
+document.getElementById('pc').style.display='none';
+document.getElementById('home').style.display='block';
+closeWindow();
+document.getElementById('start').style.display='none';
+}
+function toggleStart(){
+let s=document.getElementById('start');
+s.style.display=s.style.display==='block'?'none':'block';
+}
+function openWindow(title,content){
+document.getElementById('start').style.display='none';
+document.getElementById('winTitle').textContent=title;
+document.getElementById('winBody').textContent=content;
+document.getElementById('window').style.display='block';
 }
 function closeWindow(){
- document.getElementById('window').style.display='none';
+document.getElementById('window').style.display='none';
 }
 function updateClock(){
- document.getElementById('clock').textContent=
- new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+document.getElementById('clock').textContent=new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
 }
 updateClock();
 setInterval(updateClock,1000);
